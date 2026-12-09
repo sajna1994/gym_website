@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Send } from 'lucide-react';
+import { MapPin, Phone, Mail, Send, Clock, Navigation } from 'lucide-react';
 
 export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '', goal: 'General Fitness' });
@@ -16,110 +16,167 @@ export default function Contact() {
   };
 
   return (
-    <div className="pt-32 pb-24">
+    <div className="min-h-screen pt-32 pb-24 bg-[#050505]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">Get In Touch</h1>
-          <p className="text-gray-400 max-w-2xl mx-auto">Ready to start? Have a question about memberships? Drop us a line and our team will get back to you within 24 hours.</p>
+          <h1 className="text-5xl md:text-7xl font-black text-white mb-6 uppercase tracking-tighter">
+            Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">Touch</span>
+          </h1>
+          <p className="text-gray-400 max-w-2xl mx-auto font-light text-lg">
+            Ready to start? Have a question about memberships? Drop us a line or visit us directly at our Malappuram studio.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-          {/* Contact Info */}
-          <div className="space-y-8">
-            <div className="bg-[#111111] p-8 rounded-2xl border border-gray-800 flex items-start gap-6">
-              <div className="bg-orange-500/10 p-4 rounded-xl shrink-0">
-                <MapPin className="text-orange-500" size={28} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          
+          {/* LEFT COLUMN: Contact Details & Map */}
+          <div className="space-y-6">
+            
+            {/* Info Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Location Card */}
+              <div className="bg-[#111] p-6 rounded-2xl border border-white/5 hover:border-orange-500/30 transition-colors group">
+                <div className="bg-orange-500/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <MapPin className="text-orange-500" size={24} />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 uppercase tracking-wide">Location</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">
+                  Kavungal, Up Hill,<br/>
+                  Malappuram, Kerala<br/>
+                  676505, India
+                </p>
               </div>
-              <div>
-                <h3 className="text-xl font-bold text-white mb-2">Our Location</h3>
-                <p className="text-gray-400">123 Fitness Street, Muscle City,<br/>MC 45678</p>
+
+              {/* Phone Card */}
+              <div className="bg-[#111] p-6 rounded-2xl border border-white/5 hover:border-orange-500/30 transition-colors group">
+                <div className="bg-orange-500/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Phone className="text-orange-500" size={24} />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2 uppercase tracking-wide">Phone</h3>
+                <p className="text-gray-400 text-sm leading-relaxed">
+                  <a href="tel:09495103460" className="hover:text-orange-500 transition-colors">094951 03460</a>
+                </p>
+              </div>
+
+              {/* Hours Card */}
+              <div className="bg-[#111] p-6 rounded-2xl border border-white/5 hover:border-orange-500/30 transition-colors group sm:col-span-2">
+                <div className="flex items-center gap-4">
+                  <div className="bg-orange-500/10 w-12 h-12 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform flex-shrink-0">
+                    <Clock className="text-orange-500" size={24} />
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-white mb-1 uppercase tracking-wide">Opening Hours</h3>
+                    <p className="text-gray-400 text-sm">Monday - Saturday: <span className="text-white font-semibold">6:00 AM – 9:30 PM</span> <span className="text-orange-500 mx-2">|</span> Sunday: <span className="text-red-400 font-semibold">Closed</span></p>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="bg-[#111111] p-8 rounded-2xl border border-gray-800 flex items-start gap-6">
-              <div className="bg-orange-500/10 p-4 rounded-xl shrink-0">
-                <Phone className="text-orange-500" size={28} />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-white mb-2">Phone</h3>
-                <p className="text-gray-400">+1 (555) 123-4567<br/>+1 (555) 987-6543</p>
-              </div>
+            {/* Google Map Embed */}
+            <div className="bg-[#111] p-2 rounded-3xl border border-white/5 h-[350px] relative overflow-hidden group">
+              <div className="absolute inset-0 bg-orange-500/0 group-hover:bg-orange-500/5 transition-colors pointer-events-none z-10 rounded-3xl"></div>
+              <iframe 
+                title="MYO Fitness Studio Location"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3912.98866259534!2d76.0956943!3d11.0333023!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba64e5bb2655555%3A0x6b881df8c6a9c6d4!2sMYO%20FITNESS%20STUDIO!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                width="100%" 
+                height="100%" 
+                style={{ border: 0, borderRadius: '1rem' }} 
+                allowFullScreen="" 
+                loading="lazy" 
+                referrerPolicy="no-referrer-when-downgrade"
+                className="grayscale-[30%] contrast-[1.1] opacity-90 hover:grayscale-0 hover:opacity-100 transition-all duration-500"
+              ></iframe>
             </div>
-
-            <div className="bg-[#111111] p-8 rounded-2xl border border-gray-800 flex items-start gap-6">
-              <div className="bg-orange-500/10 p-4 rounded-xl shrink-0">
-                <Mail className="text-orange-500" size={28} />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold text-white mb-2">Email</h3>
-                <p className="text-gray-400">hello@myofitness.com<br/>support@myofitness.com</p>
-              </div>
-            </div>
+            
+            <a 
+              href="https://maps.google.com/?q=MYO+FITNESS+STUDIO+Malappuram" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="w-full bg-white/5 hover:bg-white/10 text-white py-4 rounded-xl border border-white/10 flex items-center justify-center gap-2 font-bold uppercase tracking-widest text-sm transition-all"
+            >
+              <Navigation size={18} className="text-orange-500" /> Get Directions
+            </a>
           </div>
 
-          {/* Form */}
-          <div className="bg-[#111111] p-8 md:p-10 rounded-3xl border border-gray-800">
+          {/* RIGHT COLUMN: Contact Form */}
+          <div className="bg-[#111] p-8 md:p-10 rounded-3xl border border-white/5 relative overflow-hidden">
+            {/* Background Glow */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/10 rounded-full blur-[80px] pointer-events-none"></div>
+
             {submitted ? (
-              <div className="h-full flex flex-col items-center justify-center text-center py-10">
-                <div className="w-20 h-20 bg-green-500/20 rounded-full flex items-center justify-center mb-6">
+              <div className="h-full flex flex-col items-center justify-center text-center py-20 relative z-10">
+                <div className="w-24 h-24 bg-green-500/10 rounded-full flex items-center justify-center mb-6 animate-pulse">
                   <Send className="text-green-500" size={40} />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-2">Message Sent!</h3>
-                <p className="text-gray-400">We've received your inquiry and will be in touch shortly.</p>
+                <h3 className="text-3xl font-black text-white mb-4 uppercase">Message Sent!</h3>
+                <p className="text-gray-400 font-light">We've received your inquiry and will be in touch shortly.</p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
                 <div>
-                  <label className="block text-sm font-medium text-gray-400 mb-2">Full Name</label>
-                  <input 
-                    type="text" 
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({...formData, name: e.target.value})}
-                    className="w-full bg-[#0a0a0a] border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
-                    placeholder="John Doe"
-                  />
+                  <h2 className="text-2xl font-bold text-white mb-6 uppercase tracking-wide">Send us a message</h2>
                 </div>
-                <div>
-                  <label className="block text-sm font-medium text-gray-400 mb-2">Email Address</label>
-                  <input 
-                    type="email" 
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({...formData, email: e.target.value})}
-                    className="w-full bg-[#0a0a0a] border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors"
-                    placeholder="john@example.com"
-                  />
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Full Name</label>
+                    <input 
+                      type="text" 
+                      required
+                      value={formData.name}
+                      onChange={(e) => setFormData({...formData, name: e.target.value})}
+                      className="w-full bg-[#050505] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all placeholder-gray-600"
+                      placeholder="John Doe"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Email Address</label>
+                    <input 
+                      type="email" 
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({...formData, email: e.target.value})}
+                      className="w-full bg-[#050505] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all placeholder-gray-600"
+                      placeholder="john@example.com"
+                    />
+                  </div>
                 </div>
+
                 <div>
-                  <label className="block text-sm font-medium text-gray-400 mb-2">Primary Goal</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Primary Goal</label>
                   <select 
                     value={formData.goal}
                     onChange={(e) => setFormData({...formData, goal: e.target.value})}
-                    className="w-full bg-[#0a0a0a] border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors appearance-none"
+                    className="w-full bg-[#050505] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all appearance-none cursor-pointer"
                   >
                     <option>General Fitness</option>
                     <option>Weight Loss</option>
                     <option>Muscle Gain</option>
                     <option>Personal Training</option>
+                    <option>Ladies Only Floor Inquiry</option>
                   </select>
                 </div>
+
                 <div>
-                  <label className="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-2">Message</label>
                   <textarea 
                     required
                     rows="4"
                     value={formData.message}
                     onChange={(e) => setFormData({...formData, message: e.target.value})}
-                    className="w-full bg-[#0a0a0a] border border-gray-800 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors resize-none"
+                    className="w-full bg-[#050505] border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-all resize-none placeholder-gray-600"
                     placeholder="Tell us about your fitness goals..."
                   ></textarea>
                 </div>
+
                 <button 
                   type="submit" 
-                  className="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] flex justify-center items-center gap-2 uppercase tracking-wider"
+                  className="group relative w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-5 rounded-xl transition-all transform hover:scale-[1.02] flex justify-center items-center gap-3 uppercase tracking-widest text-sm overflow-hidden shadow-[0_0_20px_rgba(249,115,22,0.2)] hover:shadow-[0_0_30px_rgba(249,115,22,0.4)]"
                 >
-                  Send Message <Send size={18} />
+                  <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></span>
+                  Send Message <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </button>
               </form>
             )}

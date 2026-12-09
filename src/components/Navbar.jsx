@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Home, Info, Dumbbell, Users, Phone, ArrowRight } from 'lucide-react';
+// Added Camera icon for Gallery
+import { Menu, X, Home, Info, Dumbbell, Users, Phone, ArrowRight, Camera } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +13,7 @@ export default function Navbar() {
     { name: 'About', path: '/about', icon: Info },
     { name: 'Classes', path: '/classes', icon: Dumbbell },
     { name: 'Trainers', path: '/trainers', icon: Users },
+    { name: 'Gallery', path: '/gallery', icon: Camera }, // Added Gallery Link Here
     { name: 'Contact', path: '/contact', icon: Phone },
   ];
 
@@ -43,7 +45,7 @@ export default function Navbar() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${
           isScrolled
             ? 'bg-[#0a0a0a]/90 backdrop-blur-xl border-b border-white/10 py-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
-            : 'bg-transparent py-6 lg:py-8' // INCREASED: Larger padding when not scrolled
+            : 'bg-transparent py-6 lg:py-8'
         }`}
       >
         <div className="max-w-[1500px] mx-auto px-6 lg:px-10">
@@ -52,7 +54,6 @@ export default function Navbar() {
             {/* LOGO & BRANDING */}
             <div className="flex items-center z-50">
               <Link to="/" className="flex items-center gap-5 group">
-                {/* INCREASED: Logo container size */}
                 <div className={`relative shrink-0 flex items-center justify-center transition-all duration-500 ${
                   isScrolled ? 'w-16 h-16' : 'w-20 h-20 lg:w-24 lg:h-24'
                 }`}>
@@ -64,7 +65,6 @@ export default function Navbar() {
                 </div>
                 
                 <div className="flex flex-col justify-center">
-                  {/* INCREASED: Brand text size */}
                   <span className={`font-bold leading-none tracking-wider text-white transition-all duration-500 ${
                     isScrolled ? 'text-2xl' : 'text-3xl lg:text-4xl'
                   }`}>
@@ -80,8 +80,8 @@ export default function Navbar() {
             </div>
             
             {/* DESKTOP MENU */}
-            {/* INCREASED: Gap between links and text size */}
-            <nav className="hidden md:flex flex-1 justify-center items-center gap-10 xl:gap-14">
+            {/* Note: With 6 links now, I slightly reduced the gap on smaller desktop screens to prevent wrapping */}
+            <nav className="hidden md:flex flex-1 justify-center items-center gap-6 lg:gap-8 xl:gap-10">
               {links.map((link) => {
                 const isActive = location.pathname === link.path;
                 return (
@@ -94,7 +94,7 @@ export default function Navbar() {
                   >
                     {link.name}
                     
-                    {/* Elegant Underline - Slightly thicker */}
+                    {/* Elegant Underline */}
                     <span className={`absolute bottom-0 left-0 w-full h-[3px] bg-orange-500 transform transition-transform duration-300 origin-center ${
                       isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
                     }`} />
@@ -105,16 +105,15 @@ export default function Navbar() {
 
             {/* DESKTOP CTA */}
             <div className="hidden md:flex items-center z-50">
-              {/* INCREASED: Button padding and text size */}
               <Link
                 to="/contact"
-                className="bg-white text-black px-10 py-4 rounded-full text-xs xl:text-sm font-bold tracking-wider uppercase transition-all duration-300 hover:bg-orange-500 hover:text-white hover:shadow-[0_0_25px_rgba(249,115,22,0.5)] hover:-translate-y-0.5"
+                className="bg-white text-black px-8 py-4 rounded-full text-xs xl:text-sm font-bold tracking-wider uppercase transition-all duration-300 hover:bg-orange-500 hover:text-white hover:shadow-[0_0_25px_rgba(249,115,22,0.5)] hover:-translate-y-0.5"
               >
                 Get Started
               </Link>
             </div>
 
-            {/* MOBILE MENU BUTTON - INCREASED ICON SIZE */}
+            {/* MOBILE MENU BUTTON */}
             <div className="md:hidden flex items-center z-50">
               <button
                 onClick={() => setIsOpen(true)}

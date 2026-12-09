@@ -1,29 +1,45 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Globe, MessageCircle, Send } from 'lucide-react';
+import { MapPin, Phone, Mail, Globe, MessageCircle, Send, Map } from 'lucide-react';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#050505] border-t border-gray-800 pt-16 pb-8">
+    <footer className="bg-[#050505] border-t border-white/10 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          {/* Brand */}
+          
+          {/* Brand & Socials */}
           <div className="col-span-1 md:col-span-1">
-            <Link to="/" className="text-2xl font-bold tracking-wider text-white">
-              MYO <span className="text-orange-500">FITNESS</span>
+            <Link to="/" className="text-2xl font-black tracking-wider text-white uppercase">
+              MYO <span className="text-orange-500">Fitness</span>
             </Link>
             <p className="mt-4 text-gray-400 text-sm leading-relaxed">
-              Push your limits and transform your body at the most advanced fitness studio in town.
+              Malappuram's premier fitness destination. Push your limits and transform your body with our expert trainers and state-of-the-art equipment.
             </p>
             <div className="flex space-x-4 mt-6">
-              {/* Replaced missing brand icons with available ones */}
-              <a href="#" className="text-gray-400 hover:text-orange-500 transition-colors" aria-label="Instagram">
+              <a 
+                href="https://maps.google.com/?q=MYO+FITNESS+STUDIO+Kavungal+Malappuram" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-orange-500 transition-colors bg-white/5 p-2 rounded-full hover:bg-white/10" 
+                aria-label="Google Maps"
+              >
                 <Globe size={20} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-orange-500 transition-colors" aria-label="Facebook">
+              <a 
+                href="https://wa.me/919495103460" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-orange-500 transition-colors bg-white/5 p-2 rounded-full hover:bg-white/10" 
+                aria-label="WhatsApp"
+              >
                 <MessageCircle size={20} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-orange-500 transition-colors" aria-label="Twitter">
+              <a 
+                href="mailto:contact@myofitness.com" 
+                className="text-gray-400 hover:text-orange-500 transition-colors bg-white/5 p-2 rounded-full hover:bg-white/10" 
+                aria-label="Email"
+              >
                 <Send size={20} />
               </a>
             </div>
@@ -31,56 +47,69 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-white text-lg font-bold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
+            <h3 className="text-white text-lg font-bold mb-6 uppercase tracking-wider">Quick Links</h3>
+            <ul className="space-y-3">
               <li><Link to="/about" className="text-gray-400 hover:text-orange-500 text-sm transition-colors">About Us</Link></li>
               <li><Link to="/classes" className="text-gray-400 hover:text-orange-500 text-sm transition-colors">Our Classes</Link></li>
               <li><Link to="/trainers" className="text-gray-400 hover:text-orange-500 text-sm transition-colors">Expert Trainers</Link></li>
-              <li><Link to="/contact" className="text-gray-400 hover:text-orange-500 text-sm transition-colors">Membership</Link></li>
+              <li><Link to="/contact" className="text-gray-400 hover:text-orange-500 text-sm transition-colors">Membership & Contact</Link></li>
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Real Contact Info */}
           <div>
-            <h3 className="text-white text-lg font-bold mb-4">Contact Us</h3>
+            <h3 className="text-white text-lg font-bold mb-6 uppercase tracking-wider">Contact Us</h3>
             <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="text-orange-500 shrink-0" size={20} />
-                <span className="text-gray-400 text-sm">123 Fitness Street, Muscle City, MC 45678</span>
+              <li className="flex items-start gap-3 group">
+                <MapPin className="text-orange-500 shrink-0 group-hover:scale-110 transition-transform" size={20} />
+                <span className="text-gray-400 text-sm leading-relaxed">
+                  MYO Fitness Studio,<br/>
+                  Kavungal, Up Hill,<br/>
+                  Malappuram, Kerala 676505
+                </span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="text-orange-500 shrink-0" size={20} />
-                <span className="text-gray-400 text-sm">+1 (555) 123-4567</span>
+              <li className="flex items-center gap-3 group">
+                <Phone className="text-orange-500 shrink-0 group-hover:scale-110 transition-transform" size={20} />
+                <a href="tel:09495103460" className="text-gray-400 text-sm hover:text-white transition-colors">
+                  094951 03460
+                </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="text-orange-500 shrink-0" size={20} />
-                <span className="text-gray-400 text-sm">join@myofitness.com</span>
+              <li className="flex items-center gap-3 group">
+                <Mail className="text-orange-500 shrink-0 group-hover:scale-110 transition-transform" size={20} />
+                <a href="mailto:join@myofitness.com" className="text-gray-400 text-sm hover:text-white transition-colors">
+                  join@myofitness.com
+                </a>
               </li>
             </ul>
           </div>
 
-          {/* Hours */}
+          {/* Real Opening Hours */}
           <div>
-            <h3 className="text-white text-lg font-bold mb-4">Opening Hours</h3>
-            <ul className="space-y-2 text-sm text-gray-400">
-              <li className="flex justify-between border-b border-gray-800 pb-2">
-                <span>Mon - Fri</span>
-                <span className="text-orange-500 font-semibold">5:00 AM - 11:00 PM</span>
+            <h3 className="text-white text-lg font-bold mb-6 uppercase tracking-wider">Opening Hours</h3>
+            <ul className="space-y-3 text-sm text-gray-400">
+              <li className="flex justify-between border-b border-white/5 pb-2">
+                <span>Mon - Sat</span>
+                <span className="text-white font-semibold">6:00 AM - 9:30 PM</span>
               </li>
-              <li className="flex justify-between border-b border-gray-800 pb-2">
-                <span>Saturday</span>
-                <span className="text-orange-500 font-semibold">6:00 AM - 9:00 PM</span>
-              </li>
-              <li className="flex justify-between pt-2">
+              <li className="flex justify-between pt-1">
                 <span>Sunday</span>
-                <span className="text-orange-500 font-semibold">8:00 AM - 2:00 PM</span>
+                <span className="text-orange-500 font-semibold uppercase tracking-wider">Closed</span>
               </li>
             </ul>
+            {/* <div className="mt-6 bg-orange-500/10 border border-orange-500/20 p-4 rounded-xl">
+               <p className="text-xs text-orange-500 font-bold uppercase tracking-wider mb-1">Verified on Google</p>
+               <p className="text-gray-400 text-xs">Rated 4.9/5 based on 52 reviews</p>
+            </div> */}
           </div>
         </div>
 
-        <div className="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+        {/* Copyright Bar */}
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-gray-500 text-sm">
           <p>&copy; {new Date().getFullYear()} MYO Fitness Studio. All rights reserved.</p>
+          <div className="flex gap-4">
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+          </div>
         </div>
       </div>
     </footer>
