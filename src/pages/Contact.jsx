@@ -7,12 +7,29 @@ export default function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simulate API call
-    setTimeout(() => {
-      setSubmitted(true);
-      setFormData({ name: '', email: '', message: '', goal: 'General Fitness' });
-      setTimeout(() => setSubmitted(false), 5000);
-    }, 1000);
+    
+    // 1. Your Gym's WhatsApp Number (Include country code, no + sign)
+    const phoneNumber = "919495103460"; 
+
+    // 2. Format the message using %0A for line breaks
+    const text = `*New Website Enquiry* 🏋️‍♂️%0A%0A` +
+                 `*Name:* ${formData.name}%0A` +
+                 `*Email:* ${formData.email}%0A` +
+                 `*Goal:* ${formData.goal}%0A%0A` +
+                 `*Message:*%0A${formData.message}`;
+
+    // 3. Create the WhatsApp URL
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${text}`;
+
+    // 4. Open WhatsApp in a new tab
+    window.open(whatsappUrl, '_blank');
+
+    // 5. Show the success message on the page
+    setSubmitted(true);
+    setFormData({ name: '', email: '', message: '', goal: 'General Fitness' });
+    
+    // 6. Reset the form after 5 seconds
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
@@ -110,8 +127,8 @@ export default function Contact() {
                 <div className="w-24 h-24 bg-green-500/10 rounded-full flex items-center justify-center mb-6 animate-pulse">
                   <Send className="text-green-500" size={40} />
                 </div>
-                <h3 className="text-3xl font-black text-white mb-4 uppercase">Message Sent!</h3>
-                <p className="text-gray-400 font-light">We've received your inquiry and will be in touch shortly.</p>
+                <h3 className="text-3xl font-black text-white mb-4 uppercase">Redirecting to WhatsApp...</h3>
+                <p className="text-gray-400 font-light">Please press send in the WhatsApp window to complete your enquiry.</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
@@ -173,10 +190,10 @@ export default function Contact() {
 
                 <button 
                   type="submit" 
-                  className="group relative w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-5 rounded-xl transition-all transform hover:scale-[1.02] flex justify-center items-center gap-3 uppercase tracking-widest text-sm overflow-hidden shadow-[0_0_20px_rgba(249,115,22,0.2)] hover:shadow-[0_0_30px_rgba(249,115,22,0.4)]"
+                  className="group relative w-full bg-[#25D366] hover:bg-[#1EBE5A] text-white font-bold py-5 rounded-xl transition-all transform hover:scale-[1.02] flex justify-center items-center gap-3 uppercase tracking-widest text-sm overflow-hidden shadow-[0_0_20px_rgba(37,211,102,0.2)] hover:shadow-[0_0_30px_rgba(37,211,102,0.4)]"
                 >
                   <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></span>
-                  Send Message <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  Send via WhatsApp <Send size={18} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </button>
               </form>
             )}
