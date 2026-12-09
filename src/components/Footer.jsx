@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Globe, MessageCircle, Send, Map } from 'lucide-react';
+// Replaced 'Instagram' with 'Camera' to fix the error
+import { MapPin, Phone, Mail, Globe, MessageCircle, Camera } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -17,6 +18,7 @@ export default function Footer() {
               Malappuram's premier fitness destination. Push your limits and transform your body with our expert trainers and state-of-the-art equipment.
             </p>
             <div className="flex space-x-4 mt-6">
+              {/* Google Maps */}
               <a 
                 href="https://maps.google.com/?q=MYO+FITNESS+STUDIO+Kavungal+Malappuram" 
                 target="_blank" 
@@ -26,6 +28,17 @@ export default function Footer() {
               >
                 <Globe size={20} />
               </a>
+              {/* Instagram - Using Camera icon */}
+              <a 
+                href="https://www.instagram.com/myofitnessstudio/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-gray-400 hover:text-orange-500 transition-colors bg-white/5 p-2 rounded-full hover:bg-white/10" 
+                aria-label="Instagram"
+              >
+                <Camera size={20} />
+              </a>
+              {/* WhatsApp */}
               <a 
                 href="https://wa.me/919495103460" 
                 target="_blank" 
@@ -35,12 +48,13 @@ export default function Footer() {
               >
                 <MessageCircle size={20} />
               </a>
+              {/* Email */}
               <a 
                 href="mailto:contact@myofitness.com" 
                 className="text-gray-400 hover:text-orange-500 transition-colors bg-white/5 p-2 rounded-full hover:bg-white/10" 
                 aria-label="Email"
               >
-                <Send size={20} />
+                <Mail size={20} />
               </a>
             </div>
           </div>
@@ -96,10 +110,6 @@ export default function Footer() {
                 <span className="text-orange-500 font-semibold uppercase tracking-wider">Closed</span>
               </li>
             </ul>
-            {/* <div className="mt-6 bg-orange-500/10 border border-orange-500/20 p-4 rounded-xl">
-               <p className="text-xs text-orange-500 font-bold uppercase tracking-wider mb-1">Verified on Google</p>
-               <p className="text-gray-400 text-xs">Rated 4.9/5 based on 52 reviews</p>
-            </div> */}
           </div>
         </div>
 
