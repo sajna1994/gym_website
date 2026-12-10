@@ -173,9 +173,11 @@ export default function Home() {
           </div>
 
           {/* Mobile: Stacked vertical. Desktop: Complex Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-auto md:h-[600px]">
-            {/* Main Large Image */}
-            <div className="md:col-span-2 relative rounded-3xl overflow-hidden group h-[300px] md:h-full">
+          {/* Removed the fixed height from the parent to let it flow naturally */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+            
+            {/* Main Large Image (Left) */}
+            <div className="md:col-span-2 relative rounded-3xl overflow-hidden group h-[300px] sm:h-[400px] md:h-[600px]">
               <img src={kayakImg} alt="Kayaking Trip" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
               <div className="absolute bottom-5 md:bottom-8 left-5 md:left-8 pr-4">
@@ -185,22 +187,26 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right Side Images */}
-            <div className="grid grid-rows-2 gap-4 h-[400px] md:h-full">
-              <div className="relative rounded-3xl overflow-hidden group">
+            {/* Right Side Images - Now a flex column that fills the height */}
+            <div className="flex flex-col gap-4 md:gap-6 h-[400px] md:h-[600px]">
+              
+              {/* Top Image (Takes up 2/3 of the height) */}
+              <div className="relative rounded-3xl overflow-hidden group flex-[2]">
                 <img src={groupTripImg} alt="Group Outing" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
                 <h4 className="absolute bottom-4 left-4 text-lg md:text-xl font-bold text-white uppercase">Team Outings</h4>
               </div>
               
-              <div className="grid grid-cols-2 gap-4">
-                <div className="relative rounded-3xl overflow-hidden group">
+              {/* Bottom Two Images (Takes up 1/3 of the height) */}
+              <div className="grid grid-cols-2 gap-4 md:gap-6 flex-[1]">
+                <div className="relative rounded-3xl overflow-hidden group h-full">
                   <img src={gymFloorImg} alt="Gym Floor" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 </div>
-                <div className="relative rounded-3xl overflow-hidden group">
+                <div className="relative rounded-3xl overflow-hidden group h-full">
                   <img src={supplementsImg} alt="Supplements" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 </div>
               </div>
+
             </div>
           </div>
 
